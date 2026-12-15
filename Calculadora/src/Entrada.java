@@ -11,7 +11,8 @@ import java.util.Map;
 
 public class Entrada {
     int dias = 31;
-    double kw = 3.45;
+    double kwP1 = 3.45; //Potencia punta
+    double kwP2 = 3.45; //Potencia valle
     YearMonth mes; //El mes se saca solo de la primera fecha del CSV
     List<OffsetDateTime> horas = new ArrayList<>(); //La fecha y hora de cada consumo
     List<Double> kwh = new ArrayList<>(); //Creamos una lista vacia para guardar el consumo de cada hora

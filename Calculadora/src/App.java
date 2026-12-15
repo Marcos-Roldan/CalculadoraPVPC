@@ -21,7 +21,7 @@ public class App {
     }
 
     static String formato(double v) {
-        return BigDecimal.valueOf(v).setScale(4, RoundingMode.HALF_UP).stripTrailingZeros().toPlainString();
+        return BigDecimal.valueOf(v).setScale(6, RoundingMode.HALF_UP).stripTrailingZeros().toPlainString();
     }
 
     public static void main(String[] args) throws Exception {
@@ -42,8 +42,12 @@ public class App {
         }
 
         System.out.println("--- Datos del contrato ---");
-        entrada.kw = pedir(sc, "Potencia contratada (kW)", entrada.kw);
-        p.eurKwDia = pedir(sc, "Precio de la potencia (€/kW y día)", p.eurKwDia);
+        entrada.kwP1 = pedir(sc, "Potencia punta P1 (kW)", entrada.kwP1);
+        entrada.kwP2 = pedir(sc, "Potencia valle P2 (kW)", entrada.kwP2);
+        p.eurKwDiaP1 = pedir(sc, "Precio potencia punta (€/kW y día)", p.eurKwDiaP1);
+        p.eurKwDiaP2 = pedir(sc, "Precio potencia valle (€/kW y día)", p.eurKwDiaP2);
+        p.margenKwAnio = pedir(sc, "Margen de comercialización (€/kW y año)", p.margenKwAnio);
+        p.bonoSocialDia = pedir(sc, "Bono social (€ al día)", p.bonoSocialDia);
         p.alquilerContador = pedir(sc, "Alquiler del contador (€ al mes)", p.alquilerContador);
 
         System.out.println("--- Impuestos ---");
@@ -60,8 +64,11 @@ public class App {
         System.out.println("=== FACTURA " + entrada.mes + " ===");
         System.out.printf("Horas leídas: %d%n", entrada.kwh.size());
         System.out.printf("Consumo total: %.2f kWh%n", f.kwhTotal);
-        System.out.printf("Potencia: %.2f €%n", f.potencia);
+        System.out.printf("Potencia punta (P1): %.2f €%n", f.potenciaP1);
+        System.out.printf("Potencia valle (P2): %.2f €%n", f.potenciaP2);
+        System.out.printf("Margen de comercialización: %.2f €%n", f.margen);
         System.out.printf("Energía: %.2f €%n", f.energia);
+        System.out.printf("Bono social: %.2f €%n", f.bonoSocial);
         System.out.printf("Impuesto eléctrico: %.2f €%n", f.impuestoElectrico);
         System.out.printf("Alquiler contador: %.2f €%n", f.alquiler);
         System.out.printf("IVA: %.2f €%n", f.iva);

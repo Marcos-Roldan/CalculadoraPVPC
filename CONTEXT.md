@@ -19,7 +19,7 @@ Aplicación de consola en Java que calcula el importe de una factura eléctrica 
 - **Energía**: suma hora a hora. También acumula el consumo total.
 - **Potencia punta (P1)**: `kW_P1 * eurKwDiaP1 * días`.
 - **Potencia valle (P2)**: `kW_P2 * eurKwDiaP2 * días`.
-- **Margen de comercialización**: `kW_P1 * margenKwAnio * días / 365` (prorrateado por días).
+- **Margen de comercialización**: `kW_P1 * margenKwAnio * días / 365`.
 - **Bono social**: `bonoSocialDia * días`.
 - **Impuesto eléctrico**: `(potenciaP1 + potenciaP2 + margen + energía + bonoSocial) * impuestoElectrico`.
 - **Alquiler contador**: cuota mensual fija.
@@ -30,41 +30,40 @@ Aplicación de consola en Java que calcula el importe de una factura eléctrica 
 ## Estructura del proyecto
 ```
 Sostenibilidad_Factura_Luz_Calculadora/
-├── consumo.csv                  # Ejemplo de consumo horario (enero 2026)
+├── consumo.csv                  # Ejemplo de consumo horario de un mes cualquiera
 ├── README.md
 ├── CONTEXT.md
 ├── AGENTS.md
 ├── Calculadora/
 │   └── src/
-│       ├── App.java             # Punto de entrada: pide datos, orquesta y muestra la factura
+│       ├── App.java             # Punto de entrada: pide datos y muestra la factura
 │       ├── Entrada.java         # Carga el CSV y los precios ESIOS; datos del contrato/mes
-│       ├── ClienteESIOS.java    # Cliente HTTP a la API de ESIOS (indicador 1001)
+│       ├── ClienteESIOS.java    # Cliente HTTP a la API de ESIOS 
 │       ├── Precios.java         # Tarifas e impuestos por defecto
 │       ├── Calculadora.java     # Lógica de cálculo de la factura
 │       └── Factura.java         # Estructura con el resultado del cálculo
-└── out/                         # Salida compilada (IntelliJ)
-```
+└── out/                         # Salida compilada 
+
 
 ## Formato del CSV de consumo
 Cabecera y una fila por hora:
 ```csv
 fecha_hora,consumo_kwh
 2026-01-01T00:00:00+01:00,0.21
-2026-01-01T01:00:00+01:00,0.16
+2026-01-01T01:00:00+01:00,0.1
 ```
-- `fecha_hora`: fecha/hora en ISO-8601 con offset (parseada con `OffsetDateTime`).
-- `consumo_kwh`: consumo de esa hora en kWh (admite `.` o `,` como decimal).
+- `fecha_hora`: fecha/hora: es un texto con fecha, hora y diferencia horaria en un formato estándar.
+- `consumo_kwh`: consumo de esa hora en kWh.
 - Separador admitido: coma (`,`) o punto y coma (`;`).
 
 ## Requisitos
-- Java 11 o superior (usa `java.net.http.HttpClient`). El proyecto IntelliJ incluye configuración para JDK 24.
+- Java 11 o superior. El proyecto IntelliJ incluye configuración para JDK 24.
 - Sin dependencias externas.
-- Token personal de la API de ESIOS (REE). Puede pasarse por la variable de entorno `ESIOS_TOKEN` o introducirse por consola.
+- Token personal de la API de ESIOS. Puede pasarse por la variable de entorno `ESIOS_TOKEN` o introducirse por consola.
 - Conexión a Internet para consultar los precios horarios.
 
 ## Notas y limitaciones conocidas
 - El indicador (`1001`, PVPC 2.0TD) y la zona geográfica (`8741`, Península) están fijos en `ClienteESIOS`.
-- El margen de comercialización se calcula sobre la potencia P1 y se prorratea por los días del mes (`días/365`).
+- El margen de comercialización se calcula sobre la potencia P1 y se reparte según corresponda por los días del mes.
 - Si la API no devuelve precio para alguna hora presente en el CSV, el programa se detiene con un error indicando la hora y el número de precios recibidos.
-- Las clases del modelo (`Factura`, `Entrada`, `Precios`) usan campos con visibilidad de paquete, sin getters/setters.
-- El proyecto contiene una carpeta `Calculadora/` anidada con su propio `.iml` (estructura generada por IntelliJ); la raíz también tiene `.iml` y `out/`.
+- Las clases del modelo usan campos con visibilidad de paquete, sin getters/setters.

@@ -29,6 +29,5 @@ Desde IntelliJ, ejecutando `App.main`.
 - Ante dudas o contradicciones entre la documentación y el código, preguntar por el cambio que se haya hecho.
 
 ## Permisos 
-- Puede leer y modificar el código de `Calculadora/src/` y la documentación (`README.md`, `CONTEXT.md`, `AGENTS.md`).
-- Puede leer `consumo.csv` como dato de prueba.
-- No debe exponer ni registrar tokens/credenciales. No debe modificar `out/` salvo para compilación local.
+- Puede leer y modificar el código de `Calculadora/src/` y la documentación (`CONTEXT.md` y `AGENTS.md`).
+- Puede leer `consumo.csv` como si fuese una prueba.

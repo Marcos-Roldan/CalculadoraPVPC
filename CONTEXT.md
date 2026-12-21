@@ -1,22 +1,22 @@
-# CONTEXT — Calculadora de factura de la luz (PVPC)
+# CONTEXT — Calculadora de factura de la luz 
 
-## Qué es
-Aplicación de consola en Java que calcula el importe de una factura eléctrica de tarifa PVPC 2.0TD para un mes completo. Parte de un CSV con el consumo horario y obtiene los precios horarios reales desde la API pública de ESIOS (REE).
+## ¿Qué es?
+Aplicación de consola en Java que calcula el importe de una factura eléctrica para un mes completo. Parte de un CSV con el consumo horario y obtenemos los precios horarios desde la API pública de ESIOS.
 
 ## Cómo funciona
 1. `App` (main) pide por consola:
    - Ruta del CSV de consumo (por defecto `consumo.csv`).
    - Token de ESIOS (si no está definido en la variable de entorno `ESIOS_TOKEN`).
-   - Datos del contrato (potencia P1/P2) y parámetros de precio/impuestos. Todos tienen valor por defecto (los de `Entrada` y `Precios`) y se aceptan pulsando Enter.
-2. `Entrada.cargarCsv(archivo)` lee el CSV (`fecha_hora,consumo_kwh`, separador `,` o `;`). Cada fila guarda una hora (`OffsetDateTime`) y su consumo en kWh. El mes y el número de días se deducen de la primera fecha del CSV.
+   - Datos del contrato (potencia P1/P2) y parámetros de precio. Todos tienen valor por defecto (los de `Entrada` y `Precios`) y se aceptan pulsando Enter.
+2. `Entrada.cargarCsv(archivo)` lee el CSV. Cada fila guarda una hora y su consumo en kWh. El mes y el número de días se deducen de la primera fecha del CSV.
 3. `Entrada.cargarPreciosEsios(token)` crea un `ClienteESIOS` y pide los precios del mes detectado.
-4. `ClienteESIOS.preciosMes(mes)` consulta el indicador `1001` (término de energía PVPC 2.0TD), zona Península (`geo_id=8741`), tramo horario, en `https://api.esios.ree.es/indicators/`. La API devuelve precios en €/MWh; el cliente los convierte a €/kWh. El JSON se parsea con expresiones regulares (sin librerías externas).
-5. `Entrada.asignarPrecios(...)` empareja cada hora del CSV con su precio por `Instant`. Si falta el precio de alguna hora, lanza un error.
-6. `Calculadora.calcular(entrada, precios)` calcula el desglose y devuelve una `Factura`.
-7. `App` imprime por pantalla el desglose y el total.
+4. `ClienteESIOS.preciosMes(mes)` es una función/método que pide los precios de la luz de un mes concreto.
+5. `Entrada.asignarPrecios` empareja cada hora del CSV con su precio. Si falta el precio de alguna hora, lanza un error.
+6. `Calculadora.calcular(entrada, precios)` calcula y devuelve una `Factura`.
+7. `App` imprime por pantalla los datos pedidos y los resultados obtenidos.
 
 ## Cálculo
-- **Energía**: suma hora a hora de `kwh_i * precio_hora_i` (€/kWh). También acumula el consumo total.
+- **Energía**: suma hora a hora. También acumula el consumo total.
 - **Potencia punta (P1)**: `kW_P1 * eurKwDiaP1 * días`.
 - **Potencia valle (P2)**: `kW_P2 * eurKwDiaP2 * días`.
 - **Margen de comercialización**: `kW_P1 * margenKwAnio * días / 365` (prorrateado por días).
